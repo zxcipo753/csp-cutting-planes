@@ -5,28 +5,31 @@
   "publication_date": "2026-12-05",
   "creators": [
     {
-      "name": "Peng, Qian"
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
     },
     {
-      "name": "Wu, Peiwei"
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>For each fixed finite relational template admitting a weak near-unanimity polymorphism, we prove a polynomial bound on the full binary size of bounded-degree Cutting Planes refutations of unsatisfiable direct one-hot CSP instances. The degree depends only on the template. We turn modular witnesses for failed integer consistency tests into division steps over input monomials. The accompanying Lean 4 proof covers the expanded intermediate inequalities, with independent kernel and numerical replays.</p><p><strong>Author contributions and use of AI.</strong> Qian Peng and Peiwei Wu's research programme supplied the cohomological-width theorem used in this paper. The research brief selected the original one-hot encoding as the target and required a bound on the complete bit representation. Codex developed the lattice and Cutting Planes arguments, implemented the Lean proof and numerical replays, and drafted the manuscript. The kernel checks and numerical checks reported here were performed by software.</p>",
+  "description": "<p>Let B be a fixed finite relational template whose core admits a weak near-unanimity polymorphism. We prove that every unsatisfiable instance of CSP(B) admits a bounded-degree Cutting Planes refutation over the indicators of its direct one-hot encoding, with degree depending only on B and total binary length polynomial in the input size when every intermediate polynomial is written out in full. Building on the cohomological-width theorem of Peng and Wu, we turn each failed local pin into a modular certificate of polynomial bit length and exclude the corresponding assignment in three Chvatal-Gomory divisions from the unpinned premises. The construction and its explicit binary size bound are formalized end-to-end in Lean 4, with independent kernel checks (Lean default kernel and nanoda, 41,302 declarations) and direct-CNF numerical replays.</p><p><strong>Author contributions and use of AI.</strong> Building on their cohomological-width theorem (Peng and Wu, 2026), Qian Peng and Peiwei Wu discussed proof strategies and guided OpenAI Codex when progress stalled. Codex assisted with the proof, its Lean 4 formalization, the example checker, and the manuscript draft, which the authors revised with Google Gemini. Both authors take full responsibility for the mathematical content of the paper.</p>",
   "keywords": [
     "constraint satisfaction",
     "proof complexity",
     "Cutting Planes",
     "weak near-unanimity",
     "cohomological consistency",
+    "integer lattices",
     "Lean 4"
   ],
   "language": "eng",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "cc-by-4.0",
   "access_right": "open",
   "related_identifiers": [
     {
-      "identifier": "https://github.com/zxcipo753/csp-cutting-planes/tree/v1.0.0",
+      "identifier": "https://github.com/zxcipo753/csp-cutting-planes/releases/tag/v1.0.1",
       "relation": "isSupplementedBy",
       "scheme": "url"
     },
