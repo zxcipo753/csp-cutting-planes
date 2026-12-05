@@ -1,6 +1,6 @@
 # Bounded-degree Cutting Planes refutations for tractable finite-domain CSPs
 
-Qian Peng (corresponding author) and Peiwei Wu. Version 1.0.0, 5 December 2026.
+Qian Peng (corresponding author) and Peiwei Wu. Version 1.0.0, 5 December 2026. Version DOI [10.5281/zenodo.24853258](https://doi.org/10.5281/zenodo.24853258).
 
 [Paper (PDF)](manuscript.pdf) · [Independent replay package (ZIP)](https://github.com/zxcipo753/csp-cutting-planes/releases/download/v1.0.0/csp-cutting-planes-v1.0.0-replay.zip) · [Kernel and experiment receipts](replay-receipt.json)
 
@@ -50,7 +50,7 @@ python3 leanbuild.py TriangleReplay
 
 The first command regenerates the three homogeneous examples from the paper and replays every line starting from DIMACS. It also checks a satisfiable control and rejects a damaged certificate. The second translates the saved triangle into the concrete Lean declaration checked by the third command. The experiment uses only positive literals for polynomial multiplication. Its degree-three charged K4 trace has 540 lines, and its two-stage selector has 842 lines and successive moduli 2 and 3. The [measurements](homogeneous-results.json) and [inputs and proof traces](examples) are included.
 
-The independent replay uses the gzip file at the root of the repository or in the extracted release package. The Lean checker is distributed with [Lean 4.35.0](https://github.com/leanprover/lean4/releases/tag/v4.35.0). The second checker is [nanoda](https://github.com/ammkrn/nanoda_lib). After unpacking the package, run the commands above from its top-level directory. The numerical examples require Python 3 and the standard library.
+The independent replay uses the gzip file at the root of the repository or in the extracted release package. The Lean checker is distributed with [Lean 4.35.0](https://github.com/leanprover/lean4/releases/tag/v4.35.0). The same release also ships the second checker, nanoda. Both executables are in the toolchain’s bin directory. See the [Lean 4.35.0 release notes](https://lean-lang.org/doc/reference/latest/releases/v4.35.0/). After unpacking the package, run the commands above from its top-level directory. The numerical examples require Python 3 and the standard library.
 
 ## Author contributions and use of AI
 
