@@ -1,0 +1,39 @@
+{
+  "title": "Bounded-degree Cutting Planes refutations for tractable finite-domain CSPs",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-05",
+  "creators": [
+    {
+      "name": "Peng, Qian"
+    },
+    {
+      "name": "Wu, Peiwei"
+    }
+  ],
+  "description": "<p>For each fixed finite relational template admitting a weak near-unanimity polymorphism, we prove a polynomial bound on the full binary size of bounded-degree Cutting Planes refutations of unsatisfiable direct one-hot CSP instances. The degree depends only on the template. We turn modular witnesses for failed integer consistency tests into division steps over input monomials. The accompanying Lean 4 proof covers the expanded intermediate inequalities, with independent kernel and numerical replays.</p><p><strong>Author contributions and use of AI.</strong> Qian Peng and Peiwei Wu's research programme supplied the cohomological-width theorem used in this paper. The research brief selected the original one-hot encoding as the target and required a bound on the complete bit representation. Codex developed the lattice and Cutting Planes arguments, implemented the Lean proof and numerical replays, and drafted the manuscript. The kernel checks and numerical checks reported here were performed by software.</p>",
+  "keywords": [
+    "constraint satisfaction",
+    "proof complexity",
+    "Cutting Planes",
+    "weak near-unanimity",
+    "cohomological consistency",
+    "Lean 4"
+  ],
+  "language": "eng",
+  "version": "1.0.0",
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/csp-cutting-planes/tree/v1.0.0",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.5281/zenodo.24837202",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "source_modules": 14,
+  "export_targets": [
+    "CohProof.wnu_onehot_bit_refutations",
+    "CohProof.directList_spec",
+    "CohProof.Valid.unique",
+    "CohProof.CP.sound",
+    "CohProof.Checked.sound",
+    "CohProof.onehot_models_iff_hom",
+    "CohProof.TriangleReplay.replay"
+  ],
+  "raw_sha256": "06f8ee444e32999b4ebf1419569af9886dd21ab7f571a3a76925ec2cf0550e56",
+  "gzip_sha256": "69cf10f726a79a1883a707111940655c4813c20f3f78918febbb8a836c233b85",
+  "standalone": {
+    "leanchecker": {
+      "exit": 0,
+      "output": "Lean default kernel accepts the solution"
+    },
+    "nanoda_bin": {
+      "exit": 0,
+      "output": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 41302 declarations with no errors"
+    }
+  },
+  "reconstructed_manuscript_rows": [
+    {
+      "case": "triangle",
+      "degree": 2,
+      "lines": 98,
+      "max_abs_coefficient_or_constant": 2,
+      "nonconstant_support": 11,
+      "moduli": [
+        2
+      ]
+    },
+    {
+      "case": "K4",
+      "degree": 3,
+      "lines": 540,
+      "max_abs_coefficient_or_constant": 3,
+      "nonconstant_support": 47,
+      "moduli": [
+        2
+      ]
+    },
+    {
+      "case": "selector",
+      "degree": 2,
+      "lines": 842,
+      "max_abs_coefficient_or_constant": 7,
+      "nonconstant_support": 60,
+      "moduli": [
+        2,
+        3
+      ]
+    }
+  ],
+  "even_cycle": "accepted",
+  "altered_divisor": "rejected"
+}

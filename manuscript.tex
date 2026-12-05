@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{enumitem}
+\setlist[itemize]{itemsep=2pt,topsep=4pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\CP}{\mathrm{CP}}
+\newcommand{\Coh}{\mathrm{Coh}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\lean}[1]{\nolinkurl{#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\hypersetup{pdftitle={Bounded-degree Cutting Planes refutations for tractable finite-domain CSPs},pdfauthor={Qian Peng and Peiwei Wu},pdfkeywords={constraint satisfaction, proof complexity, Cutting Planes, cohomological consistency, weak near-unanimity}}
+\title{\bfseries Bounded-degree Cutting Planes refutations\\for tractable finite-domain CSPs}
+\author{Qian Peng\thanks{Corresponding author.
+\href{mailto:qianpeng@student.unimelb.edu.au}{\nolinkurl{qianpeng@student.unimelb.edu.au}}.} \qquad Peiwei Wu}
+\date{5 December 2026 \quad\textperiodcentered\quad Version 1.0.0}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every fixed finite relational template \(B\) on the weak near-unanimity side of the CSP dichotomy, we give a constant \(k_B\) and a polynomial bound on the bit size of degree-\(k_B\) Cutting Planes refutations of unsatisfiable direct one-hot instances. The proof uses the cohomological-width theorem of Peng and Wu. A failed point-mass pin yields a modular character of a lattice of compatible integer tables. We turn that character into three division inferences which exclude the pinned monomial using unconditional premises. Multiplication by a positive input literal suffices throughout the local preprocessing. A Lean~4 proof connects the width theorem to a line-addressed refutation and bounds a binary encoding containing every expanded intermediate inequality. The degree bound depends on the template.
+\end{abstract}
+\noindent\textit{Keywords.} Constraint satisfaction, proof complexity, Cutting Planes, cohomological consistency, integer lattices.\\
+\textit{2020 Mathematics Subject Classification.} 03F20, 68Q25.
+
+\section{The direct encoding and the result}
+A negative instance of a tractable CSP can be recognized in polynomial time. Its one-hot encoding asks a different question of a proof system. Can the system express the individual reasons for rejecting local choices, reuse them, and derive a contradiction with short integer coefficients?
+
+Gaysin formalized the Mal'tsev algorithm in \(V^1\), obtaining polynomial-size extended Frege proofs, and obtained an analogous result for the generalized majority--minority algorithm \cite{gaysin25}. Earlier work treats the algebraic tractable class in bounded arithmetic with extra algebraic axioms and in the theory \(W^1_1\) with its quantified propositional translation \cite{gaysin22,gaysin24}. Atserias and Ochremiak studied the direct encoding across proof systems, including the obstruction to extending ordinary bounded-depth Frege upper bounds beyond CSPs of bounded width \cite{ao}. The result here concerns a syntactic proof system whose lines are bounded-degree polynomials in the input indicators. Its source of global information is the signed integer extension test in Ó Conghaile's cohomological consistency procedure \cite{oc}.
+
+Fix a finite relational signature, a template \(B\) of domain size \(q\), and an input structure \(I\) with \(n\) vertices. A homomorphism sends each relation occurrence of \(I\) to a tuple of the corresponding relation of \(B\). For each \(v\in I\) and \(a\in B\) introduce the Boolean variable \(x_{v,a}\). At each \(v\) take the at-least-one clause and all pairwise at-most-one clauses. For an occurrence on the set \(W\) of distinct vertices and an assignment \(t\colon W\to B\) falsifying it, take the clause \(\bigvee_{v\in W}\neg x_{v,t(v)}\). A repeated position uses its vertex's single value. A false nullary occurrence gives the empty clause. Write \(F\) for the list of inequalities supplied by these clauses together with the Boolean bounds. Duplicate premises may be removed.
+
+In the degree-\(k\) Cutting Planes system \cite{bhp}, the normalized line \(p\) asserts \(p\ge0\). We use addition, nonnegative integer scaling, and division in the form
+\[
+                 \frac{d p+r\ge0}{p\ge0}
+                 \qquad(d,r\in\mathbb N,\ 0\le r<d).
+\]
+Multiplication by an input variable is permitted when the result has total degree at most \(k\). The numerical truths \(0\ge0\) and \(1\ge0\) may be used. With a variable present they also follow from its Boolean bounds by zero scaling and addition, respectively. On variable-free contradictory inputs the empty clause suffices. The construction uses ordinary commutative integer polynomials and needs no Boolean reduction of products.
+
+\begin{theorem}\label{thm:main}
+Suppose \(B\) has a relation-preserving operation of arity \(s\ge2\) for which the value on \((a,\ldots,a,b,a,\ldots,a)\) is independent of the exceptional position. There are a constant \(k_B\ge1\) and a polynomial \(P_B\in\mathbb N[X]\) such that every \(I\nrightarrow B\) has a \(\CP(k_B)\) refutation over precisely the input variable alphabet \(\{x_{v,a}\}\). Its binary length, with all intermediate inequalities printed, is at most \(P_B(n+|F|)\). Each instruction refers only to earlier lines or input premises. The last line is \(-1\ge0\).
+\end{theorem}
+The hypothesis includes the usual idempotent weak near-unanimity (WNU) operations. In the customary formulation of the finite-domain dichotomy one may first pass to the core \cite{bulatov,zhuk}. If \(r\colon B\to C\) retracts onto a core with WNU operation \(w\), applying \(r\) coordinatewise, then \(w\), then the inclusion \(C\to B\), supplies exactly the operation in Theorem~\ref{thm:main}. This observation keeps the original encoding of \(B\).
+
+\section{From witnesses to a lattice}
+Fix \(k\). A cell is a pair \(j=(U,t)\) with \(U\subseteq I\), \(|U|\le k\), and \(t\colon U\to B\). Its polynomial is
+\[
+                    y_{U,t}=\prod_{v\in U}x_{v,t(v)} .
+\]
+In particular \(y_{\varnothing,()}=1\). Inside a lattice membership problem we use independent signed integer coordinates \(z_{U,t}\) indexed by the cells. Substitution of \(y_{U,t}\) for the coordinates is reserved for the proof lines.
+
+Let \(S\) be the set of surviving cells. The homogeneous system \(H_S z=0\) contains \(z_j=0\) for each \(j\notin S\) and the cover equations
+\[
+ z_{U,t}-\sum_{a\in B}z_{U\cup\{v\},t\cup(v,a)}=0
+       \qquad (v\notin U,\ |U|<k).
+ \tag{1}\label{eq:cover}
+\]
+For a selected \(c=(U,s)\), append \emph{all} equations \(z_{U,t}=[t=s]\). A successful pin fixes the entire block to a point mass. For example, a constraint \(z_{U,s}=1\) alone would still permit a pair of nonzero opposite entries elsewhere in the block.
+
+\begin{lemma}\label{lem:fixed}
+An integer solution to the pinned system supplies a supported compatible integer extension in the sense of Definition~4 of \cite{oc}. If every member of a nonempty \(S\) is legal and has such an extension supported in \(S\), then \(S\) is contained in the greatest surviving family.
+\end{lemma}
+\begin{proof}
+Read each block as a finitely supported integer-valued function. Equation~\eqref{eq:cover} says that summing over a single fibre gives the value on its restriction. Composing these pushforwards gives the equality for every inclusion. The zero equations give support in \(S\), and the pin specifies the required point mass.
+
+For each \(s\in S(U)\), push its point mass down to a smaller context. The resulting restricted assignment has mass one, hence belongs to \(S\) and is legal. In every one-vertex enlargement, the entries over that restricted assignment sum to one, so some retained extension exists. The same family of tables supplies the integer witness for the restriction. These are the conditions for membership in one deletion round applied to \(S\). Thus \(S\) is postfixed and lies in the greatest fixed point.
+\end{proof}
+Peng and Wu's fixed-template theorem gives \(k=k_B\) at least the maximum primitive arity such that the greatest family is nonempty precisely when \(I\to B\) \cite{pw}. On a rejecting input one can therefore start with all cells and repeatedly remove an illegal cell or a cell with a failed pin until the empty-context cell is removed. This uses at most the number \(M\) of cells. The proof will save each exclusion as soon as it is obtained.
+
+\section{A small character for an infeasible pin}
+A linear system can have rational solutions while its integer lattice misses the target. An ordinary rational Farkas certificate cannot detect this case. The following common modulus suffices for both kinds of failure.
+
+\begin{lemma}\label{lem:mod}
+Let \(E\in\{0,1,-1\}^{h\times m}\) and \(b\in\{0,1,-1\}^h\). If \(Ez=b\) has no integral solution, there exist \(2\le d\le 2^{(h+m+3)^2}+1\) and \(w\in\{0,\ldots,d-1\}^{h}\) such that \(w^\top E=0\bmod d\) and \(w^\top b\ne0\bmod d\).
+\end{lemma}
+\begin{proof}
+We first clear denominators with a bound independent of the right-hand side. Suppose \(A x=f\) has a rational solution, \(A\) has \(u\) rows and \(v\) columns with entries of absolute value at most one, and \(f\) is integral. Select \(s\) independent rows spanning the row space and place them in \(C\). Write \(f_C\) for the selected coordinates. The integer Gram matrix \(G=CC^\top\) is nonsingular, also when \(s=0\) with the empty determinant convention. Take
+\[
+ z=\operatorname{sgn}(\det G)\,C^\top\operatorname{adj}(G)f_C,\qquad
+ D=|\det G|.
+\]
+Then \(Cz=D f_C\). Every other row equation follows by rational linear combination because the original system was rationally consistent. The determinant expansion gives \(D\le s!\,v^s\le 2^{(u+v+2)^2}\), since \(s\le\min(u,v)\). Hence \(Az=Df\).
+
+Now the image of \(b\) in \(\mathbb Z^h/E\mathbb Z^m\) is nonzero. A homomorphism to \(\Q/\Z\) separates it from zero. This follows, for example, by projecting a finitely generated abelian group onto a cyclic summand where the element is nonzero and choosing a nonvanishing character there. Lifting the images of the standard generators gives \(\ell\in\Q^h\) with \(E^\top\ell=v_0\) integral and \(\ell^\top b\notin\Z\). Clear denominators in \(E^\top\ell=v_0\) by the preceding argument, obtaining \(E^\top w=Dv_0\). If \(D\nmid w^\top b\), use \(d=D\).
+
+Otherwise \(u_0=\ell-w/D\) annihilates the columns of \(E\) and \(u_0^\top b\ne0\). Normalize \(u_0\) so its value on \(b\) is one. The augmented system \(E^\top u=0,\ b^\top u=1\) has a rational solution and a unit-bounded matrix. Clear denominators again to obtain integral \(w'\) with \(E^\top w'=0\), \(b^\top w'=D'>0\). Take \(d=D'+1\). In both cases reduction of the character coordinates modulo \(d\) preserves separation and gives the asserted range.
+\end{proof}
+
+\section{Eliminating the pin inside Cutting Planes}
+We first give the deletion assuming the unpinned row equations are available as equalities of polynomials, with both orientations. The next section derives these premises from the CNF.
+
+\begin{lemma}\label{lem:cut}
+Suppose the full pin at \(s\) in a block \(J\) fails over the integers. Given \(H_Sy=0\), \(y_j\ge0\), \(1-y_s\ge0\) and \(1-\sum_{j\in J}y_j\ge0\), three divisions and ordinary CP combinations give \(-y_s\ge0\).
+\end{lemma}
+\begin{proof}
+The right-hand side of the homogeneous system with its pin has a single one. Split the character of Lemma~\ref{lem:mod} into unpinned multipliers \(\lambda\) and pin multipliers \(\mu_j\). Then \(0<\mu_s<d\). Coordinatewise divisibility of the combined row gives an integer polynomial \(P\) satisfying the formal identity
+\[
+ dP = H + \sum_{j\in J}\mu_j y_j,\qquad H=\lambda^\top H_Sy .
+\]
+To form \(P\), divide each combined column coefficient by \(d\), then substitute the cell monomials. This also handles the empty cell, whose monomial is one. Both \(H\ge0\) and \(-H\ge0\) are available. All summands on the right of the following two identities are derivable with nonnegative weights:
+\begin{align*}
+ d(P-y_s)+(d-\mu_s)
+   &= H+\sum_{j\ne s}\mu_jy_j+(d-\mu_s)(1-y_s),\\
+ d(1-y_s-P)+\mu_s
+   &= -H+d\Bigl(1-\sum_{j\in J}y_j\Bigr)
+      +\sum_{j\ne s}(d-\mu_j)y_j+\mu_s(1-y_s).
+\end{align*}
+The displayed remainders lie between zero and \(d-1\). Dividing both lines by \(d\) gives \(P-y_s\ge0\) and \(1-y_s-P\ge0\). Addition gives \(1-2y_s\ge0\). Division by two gives the desired exclusion. The pin equations were used to obtain the character. Every premise in the derivation itself is unconditional.
+\end{proof}
+For a numerical illustration take \(d=3\) and \(\mu_s=1\). Under \(y_s=1\) the two rounded inequalities would force the integer \(P\) to satisfy \(P\ge1\) and \(P\le0\). The final division records the exclusion without branching on \(y_s\).
+
+\section{Local derivations on the input alphabet}
+\begin{lemma}\label{lem:local}
+At degree \(k\ge1\), the direct clauses and Boolean bounds derive both signs of every cover equation~\eqref{eq:cover}, both signs of the block simplex, the bounds \(0\le y_{U,t}\le1\), and \(-y_{U,t}\ge0\) for each illegal \(t\). For fixed \(q,k\) each individual derivation has bounded cost depending only on \(q,k\).
+\end{lemma}
+\begin{proof}
+The at-least-one clause is \(\sum_a x_{v,a}-1\ge0\). To obtain the other orientation, suppose the upper bound holds for a set \(T\) of \(h\ge1\) values. For \(a\notin T\), add \(h-1\) times that bound to the pairwise clauses \(1-x_{v,b}-x_{v,a}\ge0\) for \(b\in T\). The result is
+\[
+             h\Bigl(1-\sum_{b\in T\cup\{a\}}x_{v,b}\Bigr)+(h-1)\ge0 .
+\]
+Division by \(h\) closes the induction. A Boolean upper bound starts the singleton case. When \(q=0\) the two orientations are the empty input clause and a numerical truth.
+
+Multiplying the two orientations of a singleton simplex by the parent literals gives the two orientations of~\eqref{eq:cover}. Sum these identities over all parent assignments to extend the simplex from one context to any one-vertex enlargement. Starting at the empty product gives both signs for every block. Positive literal multiplication also gives \(y_{U,t}\ge0\). For a product \(m=\prod_i x_i\), telescope \(1-m\) using summands \((1-x_j)\prod_{i<j}x_i\). Each summand is a Boolean upper bound multiplied by positive literals. Starting with a designated factor \(x_i\) gives \(x_i-m\ge0\) by the same argument. The largest degree is \(|U|\).
+
+An illegal cell violates a constraint on \(W\subseteq U\). Write \(h=|W|\) and \(m=y_{U,t}\). Add the \(h\) inequalities \(x_{v,t(v)}-m\ge0\) on \(W\) to the forbidden clause. This gives \(h-1-hm\ge0\), whose division by \(h\) excludes the cell when \(h>0\). For \(h=0\), add \(1-m\ge0\) to the empty clause. These constructions involve at most \(k\) vertices and \(q^k\) assignments per nonempty-domain block.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use the width supplied by the Question~13 theorem. If the empty-context cell is still live, Lemma~\ref{lem:fixed} supplies an illegal choice or a failed pin among the surviving cells. Apply Lemma~\ref{lem:local} or Lemma~\ref{lem:cut}. The lower bound \(y_j\ge0\) and the saved exclusion give both signs of every deleted coordinate equation needed later. After at most \(M\) deletions, the saved line for the empty cell is \(-1\ge0\). The proof uses shared references to earlier exclusions.
+
+For the size estimate put \(M_0=(n+1)^k(q+1)^k\). Ordering and padding the vertices of a context bounds the number of contexts by \((n+1)^k\), so \(M\le M_0\). There are at most \(M(n+1)\) unpinned rows, and the block has at most \((q+1)^k\) entries. The matrix entries have magnitude at most one. By Lemma~\ref{lem:mod} all multipliers and divisors for one pin have polynomial bit length. Binary weighted sums expand to ordinary scale and add instructions. With local work bounded by Lemma~\ref{lem:local}, at most polynomially many such instructions are needed. The degree never exceeds \(k\).
+
+For completeness consider the size of the lines themselves. A degree-\(k\) polynomial in \(nq\) variables has at most \((nq+1)^k\) monomials, by listing their variables with repetitions and padding to length \(k\). Addition increases the largest coefficient magnitude by at most a factor of two. Scaling by \(d\) adds at most \(1+\lfloor\log_2 d\rfloor\) bits for \(d>0\), and multiplication by a single indeterminate shifts the coefficients. Division recovers the nonconstant coefficients by exact division and rounds the constant. The same polynomial instruction budget bounds the growth of all magnitudes, including signed constants. Printing variable indices, coefficients, back-references and integer rule parameters therefore takes polynomially many bits. Section~\ref{sec:lean} records the precise formal size convention.
+\end{proof}
+
+\section{Verification and the scope of the bound}\label{sec:lean}
+The entry point is \lean{CohProof.wnu_onehot_bit_refutations}. It applies the imported theorem \lean{Question13.Relational.question13}. It constructs an existentially quantified finite tape on the alphabet \(I\times B\). Each instruction is checked against the preceding tape. Addition and scaling recompute their polynomial, division checks coefficientwise equality to \(dp+r\), and multiplication by an input literal checks the degree cap. Each instruction determines its result uniquely. The soundness theorem for checked tapes evaluates each recorded line at arbitrary Boolean inputs. A separate encoding theorem identifies Boolean models of the canonical premise list with homomorphism existence.
+
+The formal bit string has a self-delimiting length header, an instruction stream with backward offsets, and the expanded polynomials in chronological order. Each nonzero coefficient carries a sign and a magnitude. Its monomial is recorded by a length-prefixed list of variables with repetitions. The polynomial \lean{bitPolynomial} bounds the length of this Boolean list. With \(N=n+|F|\), its explicit expression gives the coarse bound \(O_{q,k}((N+1)^{9k+6})\). Indeed the cell and row bounds have degrees \(k\) and \(k+1\), the instruction budget has degree at most \(4k+3\), and printing a line also pays for its monomial indices and coefficient bits. Its width and size bounds concern proof existence. The Lean construction uses classical choice. For a supplied width, a polynomial-time Smith normal form algorithm with transformation matrices finds separating characters \cite{kb}. In Smith coordinates one can use a violated divisibility condition or a zero row with nonzero right-hand side. A scan through at most \(M\) cells per deletion gives a polynomial-time generator for fixed \(q,k\). A running-time theorem for this generator is outside the formal statement.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Input & Degree & Lines & Max.\ \(|c|\) & Max.\ support$^{*}$ & Pin moduli\\
+\midrule
+Odd triangle & 2 & 98 & 2 & 11 & 2\\
+Charged \(K_4\) & 3 & 540 & 3 & 47 & 2\\
+Selector with two orbits & 2 & 842 & 7 & 60 & 2, 3\\
+\bottomrule
+\end{tabular}
+\caption{Direct-CNF replays of the homogeneous construction in Lemma~\ref{lem:cut}. The coefficient maximum includes the constant. $^{*}$Support counts nonconstant monomials.}
+\label{tab:tests}
+\end{table}
+Table~\ref{tab:tests} uses an exact integer solver and a separate checker that reconstructs every inequality from DIMACS and the primitive instructions. The \(K_4\) instance has a Boolean variable on each edge and vertex parity constraints of odd total charge. The selector combines the two cycles of the permutation \((0\,1)(2\,3\,4)\) on a five-value domain with a two-value selector. It tests reuse across deletions. This example uses explicit variable domains. It exercises the fixed-width compiler independently of a classification of its template. The even-cycle control survived, and the checker rejected an altered divisor in the selector proof. The triangle also has a concrete Lean tape with its specified 6-variable input, 98 addressed lines and final contradiction. The self-contained export contains the general result, the model equivalence, the tape soundness and uniqueness lemmas, and this particular proof. The Lean default kernel accepted this export. The independent Rust checker \emph{nanoda} checked all 41,302 declarations with zero errors. The permitted axioms were propositional extensionality, classical choice and quotient soundness.
+
+The same global deletion derivation uses ordinary linear CP if the cell indicators, their bounds, and their marginal constraints are already represented as linear premises. On the original variables a cell of size two contains the product \(xy\). No affine expression in two independent Boolean variables agrees with \(xy\) at all four inputs. Its values at \((0,0),(1,0),(0,1)\) force all three affine coefficients to be zero. This calculation identifies the obstacle to literal substitution in a linear proof. A different CP proof can succeed on particular inputs. For example, the direct odd cycle of length nine has a 68-line linear CP proof in the accompanying checks. A uniform polynomial-size bound for ordinary CP on the original encoding, and the optimal degree for individual templates, remain open here.
+
+\paragraph{Author contributions and use of AI.}
+Qian Peng and Peiwei Wu's research programme supplied the cohomological-width theorem used in this paper. The research brief selected the original one-hot encoding as the target and required a bound on the complete bit representation. Codex developed the lattice and Cutting Planes arguments, implemented the Lean proof and numerical replays, and drafted the manuscript. The kernel checks and numerical checks reported above were performed by software.
+
+\begin{thebibliography}{10}
+\bibitem{ao} A.~Atserias and J.~Ochremiak. Proof complexity meets algebra. \emph{ACM Transactions on Computational Logic} 20 (2019), article 1. \arx{1711.07320}.
+\bibitem{bhp} P.~Beame, T.~Huynh and T.~Pitassi. Hardness amplification in proof complexity. \emph{STOC}, 2010. \arx{0912.0568}.
+\bibitem{bulatov} A.~A.~Bulatov. A dichotomy theorem for nonuniform CSPs. \emph{FOCS}, 2017. \arx{1703.03021}.
+\bibitem{gaysin22} A.~Gaysin. Proof complexity of CSP. \arx{2201.00913}, 2022.
+\bibitem{gaysin24} A.~Gaysin. Proof complexity of universal algebra in a CSP dichotomy proof. \arx{2403.06704}, 2024.
+\bibitem{gaysin25} A.~Gaysin. Proof complexity of Mal'tsev CSP. \arx{2508.00396}, 2025.
+\bibitem{kb} R.~Kannan and A.~Bachem. Polynomial algorithms for computing the Smith and Hermite normal forms of an integer matrix. \emph{SIAM Journal on Computing} 8 (1979), 499--507. \doi{10.1137/0208040}.
+\bibitem{oc} A.~Ó~Conghaile. Cohomology in constraint satisfaction and structure isomorphism. \emph{MFCS}, LIPIcs 241 (2022), 75:1--75:16. \doi{10.4230/LIPIcs.MFCS.2022.75}.
+\bibitem{pw} Q.~Peng and P.~Wu. Permutation transporters and bounded cohomological width. Version 2.0.1, December 2026. \doi{10.5281/zenodo.24837202}.
+\bibitem{zhuk} D.~Zhuk. A proof of the CSP dichotomy conjecture. \emph{Journal of the ACM} 67 (2020), article 30. \arx{1704.01914}.
+\end{thebibliography}
+\end{document}

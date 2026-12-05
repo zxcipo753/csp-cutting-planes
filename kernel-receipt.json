@@ -1,0 +1,42 @@
+{
+  "lean": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "targets": [
+    "CohProof.wnu_onehot_bit_refutations",
+    "CohProof.directList_spec",
+    "CohProof.Valid.unique",
+    "CohProof.CP.sound",
+    "CohProof.Checked.sound",
+    "CohProof.onehot_models_iff_hom",
+    "CohProof.TriangleReplay.replay"
+  ],
+  "modules": {
+    "PinCut": "d2543a045934855df3e278bf1272cb26499b712cd5d8bea9cae7fc99f2cbe3a9",
+    "LatticeBound": "50a462b3facca74c091f17c20cd76ad313bf6037f945f3a3edc5f9d077a4b6a4",
+    "LatticeCert": "8f67f52eef4809f0ba5d3d0061ded3c331e5e92eaf9c7686231fd4629227aca4",
+    "CuttingPlanes": "92d3611a879ae11dcd36d5b9e8017dc25550eacc50aaa5390f04c0ca42f46bb6",
+    "ParallelCut": "c828253b9f2bf8359805ab50ffc7f6808dceb46669b912d6723284acb68280d0",
+    "LocalCNF": "d2487d177e8290fbb7e6d91d1daeb620dd10ba6ce2f294ea0a1966bf981524c6",
+    "Marginals": "2dc6ebee575d581080c44856e8bbf98701600b7e19bed3f1e38f0d6045e53b31",
+    "CoverMatrix": "6129c13a9a90f70de20039ea7ff4cfcb3b2b9d99f0034180d1a9030186543eef",
+    "Refutation": "33e72fd0fce383d550b48604872f666af86586c21f742c3f9c7fc4f9e89306b5",
+    "Trace": "975ceeca0693eebb270679703ee6b320184fd615be17b1831921b1547b2b675c",
+    "CoefficientBits": "d87318329c961ebea92c7fffd9882db7ea65975b2ce00644ffd0ccac97f4ae2f",
+    "EndToEnd": "0aab4e5fd20ace24395a1dd7a47f94c993e104758d1a6e5535a57a83bdbd883c",
+    "Semantics": "3360a21189321155506bd6866ce0705fc4b196e43d74901674069257f994a097",
+    "TriangleReplay": "38a7c0d2b382394e1718085521c7ef66148ea5ed309c5700c4e5d4d06c30e927"
+  },
+  "checks": {
+    "leanchecker": {
+      "exit": 0,
+      "output": "Lean default kernel accepts the solution"
+    },
+    "nanoda_bin": {
+      "exit": 0,
+      "output": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 41302 declarations with no errors"
+    }
+  },
+  "export_bytes": 326583324,
+  "export_sha256": "06f8ee444e32999b4ebf1419569af9886dd21ab7f571a3a76925ec2cf0550e56",
+  "gzip_bytes": 52889946,
+  "gzip_sha256": "69cf10f726a79a1883a707111940655c4813c20f3f78918febbb8a836c233b85"
+}

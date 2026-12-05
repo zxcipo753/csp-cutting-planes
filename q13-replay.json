@@ -1,0 +1,17 @@
+{
+  "uncompressed_sha256": "34ab2d52952eee4abca04f520beba48db1425a4836db600b05cb397627ae7bed",
+  "export": "question13-mfcs.ndjson.gz",
+  "checks": {
+    "leanchecker": {
+      "exit": 0,
+      "output": "Lean default kernel accepts the solution"
+    },
+    "nanoda_bin": {
+      "exit": 0,
+      "output": "axiom propext {a b : Prop} : Iff a b \u2192 Eq a b\n\naxiom Quot.sound.{u} {\u03b1 : Sort u} {r : \u03b1 \u2192 \u03b1 \u2192 Prop} {a b : \u03b1} : r a b \u2192 Eq (Quot.mk r a) (Quot.mk r b)\n\naxiom Classical.choice.{u} {\u03b1 : Sort u} : Nonempty \u03b1 \u2192 \u03b1\n\nChecked 35041 declarations with no errors"
+    }
+  },
+  "compressed_sha256": "0de32c15450da0900bf11a91a6c860e4da171d3ce1c8d1f1de694654bf0e9c93",
+  "question13_formal_source_files_compared": 252,
+  "different_local_sources": []
+}

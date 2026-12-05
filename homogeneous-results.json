@@ -1,0 +1,104 @@
+{
+  "cases": {
+    "triangle": {
+      "lines": 98,
+      "rules": {
+        "add": 37,
+        "divide": 9,
+        "hi": 6,
+        "input": 12,
+        "lo": 4,
+        "times_x": 30
+      },
+      "actual_degree": 2,
+      "maximum_abs_coefficient_or_constant": 2,
+      "coefficient_bits": 2,
+      "max_rule_parameter": 2,
+      "parameter_bits": 2,
+      "max_monomials_in_line": 11,
+      "final_division_rank": 3,
+      "maximum_division_rank": 3,
+      "cuts": [
+        {
+          "pin": [],
+          "modulus": 2,
+          "pivot": 1,
+          "dual_support": 14
+        }
+      ],
+      "json_bytes": 1415
+    },
+    "K4": {
+      "lines": 540,
+      "rules": {
+        "add": 193,
+        "divide": 19,
+        "hi": 12,
+        "input": 28,
+        "lo": 6,
+        "times_x": 282
+      },
+      "actual_degree": 3,
+      "maximum_abs_coefficient_or_constant": 3,
+      "coefficient_bits": 2,
+      "max_rule_parameter": 3,
+      "parameter_bits": 2,
+      "max_monomials_in_line": 47,
+      "final_division_rank": 3,
+      "maximum_division_rank": 3,
+      "cuts": [
+        {
+          "pin": [],
+          "modulus": 2,
+          "pivot": 1,
+          "dual_support": 50
+        }
+      ],
+      "json_bytes": 8829
+    },
+    "selector": {
+      "lines": 842,
+      "rules": {
+        "add": 352,
+        "divide": 74,
+        "hi": 17,
+        "input": 94,
+        "lo": 12,
+        "scale": 74,
+        "times_x": 219
+      },
+      "actual_degree": 2,
+      "maximum_abs_coefficient_or_constant": 7,
+      "coefficient_bits": 3,
+      "max_rule_parameter": 4,
+      "parameter_bits": 3,
+      "max_monomials_in_line": 60,
+      "final_division_rank": 7,
+      "maximum_division_rank": 7,
+      "cuts": [
+        {
+          "pin": [
+            [
+              0,
+              0
+            ]
+          ],
+          "modulus": 2,
+          "pivot": 1,
+          "dual_support": 39
+        },
+        {
+          "pin": [],
+          "modulus": 3,
+          "pivot": 1,
+          "dual_support": 65
+        }
+      ],
+      "json_bytes": 13404
+    }
+  },
+  "controls": {
+    "satisfiable_even_cycle": "accepted",
+    "altered_divisor": "rejected"
+  }
+}
